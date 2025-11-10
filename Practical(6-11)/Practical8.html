@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IronPulse Fitness Center | Registration Form</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1e3c72);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    color: white;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  header {
+    text-align: center;
+    padding: 40px 10px 10px;
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #00ffb3;
+  }
+
+  .hero {
+    text-align: center;
+    margin-top: -10px;
+  }
+
+  .hero img {
+    width: 120px;
+    border-radius: 50%;
+    border: 3px solid #00ffb3;
+    animation: pulse 2s infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+  }
+
+  .tagline {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #ddd;
+  }
+
+  .container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin: 40px auto;
+    max-width: 1100px;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+
+  .info {
+    flex: 1;
+    min-width: 300px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+  }
+
+  .info h2 {
+    color: #00ffb3;
+  }
+
+  .info ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .info li::before {
+    content: " ~ ";
+  }
+
+  .form-box {
+    flex: 1.2;
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.5);
+    backdrop-filter: blur(15px);
+  }
+
+  .form-box h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #00ffb3;
+  }
+
+  label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 500;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    box-shadow: 0 0 10px #00ffb3;
+    transform: scale(1.02);
+  }
+
+  .radio-group, .checkboxes {
+    margin-top: 5px;
+  }
+
+  input[type="radio"], input[type="checkbox"] {
+    accent-color: #00ffb3;
+    transform: scale(1.2);
+  }
+
+  button {
+    width: 100%;
+    background: #00ffb3;
+    color: black;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #00ffaa;
+    transform: scale(1.05);
+  }
+
+  .success {
+    text-align: center;
+    background: #00ffb3;
+    color: black;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+    display: none;
+    font-weight: bold;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  footer {
+    text-align: center;
+    padding: 15px;
+    color: #aaa;
+    margin-top: 40px;
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+
+<body>
+<header>IronPulse Fitness Center</header>
+<div class="hero">
+  <img src="https://cdn-icons-png.flaticon.com/512/2964/2964514.png" alt="gym logo">
+  <p class="tagline">"Transform your body, empower your mind, and become unstoppable."</p>
+</div>
+
+<div class="container">
+  <div class="info">
+    <h2>Why Join Us?</h2>
+    <ul>
+      <li>Modern equipment & certified trainers</li>
+      <li>Customized diet plans</li>
+      <li>24/7 fitness support</li>
+      <li>Group workouts & yoga sessions</li>
+      <li>Special student discount</li>
+    </ul>
+    <p><strong>Location:</strong> Ironpulse Gym </p>
+    <p><strong>Contact:</strong> +91 9876543210 | ironpulse@gmail.com</p>
+  </div>
+
+  <div class="form-box">
+    <h2>Membership Registration Form</h2>
+    <form id="gymForm" onsubmit="return handleSubmit(event)">
+      <label>Full Name:</label>
+      <input type="text" id="name" placeholder="Enter your full name">
+
+      <label>Email Address:</label>
+      <input type="email" id="email" placeholder="example@gmail.com">
+
+      <label>Age:</label>
+      <input type="number" id="age" placeholder="Enter your age">
+
+      <label>Gender:</label>
+      <div class="radio-group">
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+      </div>
+
+      <label>Eye Color:</label>
+      <select id="eyeColor">
+        <option value="">Select</option>
+        <option>Brown</option>
+        <option>Blue</option>
+        <option>Green</option>
+        <option>Black</option>
+        <option>Hazel</option>
+      </select>
+
+      <label>Check all that apply:</label>
+      <div class="checkboxes">
+        <label><input type="checkbox" value="Over 6 feet tall"> Over 6 feet tall</label>
+        <label><input type="checkbox" value="Over 200 pounds"> Over 200 pounds</label>
+        <label><input type="checkbox" value="Daily gym goer"> Daily gym goer</label>
+        <label><input type="checkbox" value="Prefers cardio"> Prefers cardio</label>
+        <label><input type="checkbox" value="Weightlifting enthusiast"> Weightlifting enthusiast</label>
+        <label><input type="checkbox" value="Vegan"> Vegan</label>
+        <label><input type="checkbox" value="Non-smoker"> Non-smoker</label>
+        <label><input type="checkbox" value="Yoga lover"> Yoga lover</label>
+        <label><input type="checkbox" value="Gym experience"> Gym experience</label>
+        <label><input type="checkbox" value="Beginner"> Beginner</label>
+      </div>
+
+      <label>Tell us about your fitness goals:</label>
+      <textarea id="desc" rows="3" placeholder="e.g., Lose weight, build muscle, increase stamina"></textarea>
+
+      <button type="submit">Submit Registration</button>
+    </form>
+    <div id="successMsg" class="success">✅ Registration Saved Successfully!</div>
+  </div>
+</div>
+
+<footer>© 2025 IronPulse Fitness | All Rights Reserved</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let age = parseInt(document.getElementById("age").value);
+    let gender = document.querySelector('input[name="gender"]:checked');
+    let eyeColor = document.getElementById("eyeColor").value;
+    let desc = document.getElementById("desc").value.trim();
+    let checkboxes = Array.from(document.querySelectorAll(".checkboxes input:checked")).map(cb => cb.value);
+
+    if (!name || !email || !age || !gender || !eyeColor) {
+      alert("Please fill all required fields!");
+      return false;
+    }
+    if (age <= 0) {
+      alert("Age must be positive!");
+      return false;
+    }
+
+    const formData = {
+      name, email, age, gender: gender.value, eyeColor, checkboxes, desc
+    };
+    localStorage.setItem("gymRegistrationData", JSON.stringify(formData));
+
+    document.getElementById("successMsg").style.display = "block";
+    setTimeout(() => document.getElementById("successMsg").style.display = "none", 3000);
+    document.getElementById("gymForm").reset();
+  }
+</script>
+</body>
+</html>

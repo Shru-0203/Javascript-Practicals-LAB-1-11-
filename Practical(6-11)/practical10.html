@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Smart Class Scheduler</title>
+<style>
+  :root {
+    --bg: #f6fff6;         
+    --text: #1b3a1b;       
+    --card: #ffffff;       
+    --accent: #2e8b57;     
+    --secondary: #3cb371;  
+  }
+
+  body {
+    font-family: "Poppins", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    color: white;
+    padding: 18px;
+    text-align: center;
+    font-size: 1.8em;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  .container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    background: var(--card);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    animation: fadeIn 0.8s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h2 {
+    text-align: center;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  select, button {
+    padding: 10px 14px;
+    border: 1px solid #a5d6a7;
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    font-weight: 500;
+  }
+
+  button:hover {
+    background: var(--secondary);
+    color: white;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+
+  th, td {
+    padding: 12px;
+    border-bottom: 1px solid #d0e8d0;
+    text-align: center;
+  }
+
+  th {
+    background: var(--accent);
+    color: white;
+  }
+
+  tr:nth-child(even) {
+    background: rgba(46, 139, 87, 0.05);
+  }
+
+  tr:hover {
+    background: rgba(46, 139, 87, 0.15);
+  }
+
+  .loading {
+    text-align: center;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  footer {
+    background: var(--accent);
+    color: white;
+    text-align: center;
+    padding: 12px;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+<header> Smart Class Scheduler</header>
+
+<div class="container">
+  <h2>Weekly Class Timetable</h2>
+
+  <div class="controls">
+    <select id="filterCourse">
+      <option value="">Filter by Course</option>
+      <option value="Computer Science">Computer Science</option>
+      <option value="AI & ML">AI & ML</option>
+      <option value="Mechanical">Mechanical</option>
+      <option value="Civil">Civil</option>
+    </select>
+    <button onclick="reloadSchedule()"> Reload</button>
+  </div>
+
+  <div id="tableContainer" class="loading">Loading schedule data...</div>
+</div>
+
+<footer>© 2025 Smart Class Scheduler | Developed in India 🇮🇳</footer>
+
+<script>
+
+const scheduleData = [
+  { day: "Monday", course: "Computer Science", subject: "Data Structures", time: "10:00 - 11:00 AM", faculty: "Prof. A. Sharma" },
+  { day: "Tuesday", course: "AI & ML", subject: "Machine Learning", time: "11:00 - 12:00 PM", faculty: "Dr. Diya Nair" },
+  { day: "Wednesday", course: "Mechanical", subject: "Thermodynamics", time: "9:00 - 10:00 AM", faculty: "Prof. K. Singh" },
+  { day: "Thursday", course: "Civil", subject: "Structural Design", time: "1:00 - 2:00 PM", faculty: "Er. Sneha Reddy" },
+  { day: "Friday", course: "AI & ML", subject: "Neural Networks", time: "12:00 - 1:00 PM", faculty: "Dr. Rohan Mehta" },
+  { day: "Saturday", course: "Computer Science", subject: "Web Development", time: "10:00 - 11:00 AM", faculty: "Ms. Ananya Iyer" }
+];
+
+const tableContainer = document.getElementById("tableContainer");
+
+
+function fetchSchedule() {
+  tableContainer.innerHTML = `<p class='loading'>Fetching data from local JSON file...</p>`;
+  setTimeout(() => {
+    localStorage.setItem("schedule", JSON.stringify(scheduleData)); 
+    displayTable(scheduleData);
+  }, 1200);
+}
+
+function displayTable(data) {
+  if (data.length === 0) {
+    tableContainer.innerHTML = `<p style="text-align:center;">⚠️ No classes found for selected course.</p>`;
+    return;
+  }
+
+  let html = `
+    <table>
+      <tr><th> Day</th><th> Course</th><th> Subject</th><th> Time</th><th> Faculty</th></tr>
+      ${data.map(c => `
+        <tr>
+          <td>${c.day}</td>
+          <td>${c.course}</td>
+          <td>${c.subject}</td>
+          <td>${c.time}</td>
+          <td>${c.faculty}</td>
+        </tr>
+      `).join("")}
+    </table>
+  `;
+  tableContainer.innerHTML = html;
+}
+
+
+function reloadSchedule() {
+  localStorage.removeItem("schedule");
+  fetchSchedule();
+}
+
+
+document.getElementById("filterCourse").addEventListener("change", e => {
+  const course = e.target.value;
+  const allData = JSON.parse(localStorage.getItem("schedule")) || scheduleData;
+  const filtered = course ? allData.filter(s => s.course === course) : allData;
+  displayTable(filtered);
+});
+
+window.onload = () => {
+  fetchSchedule();
+};
+</script>
+</body>
+</html>

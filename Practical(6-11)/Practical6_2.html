@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vowel Counter</title>
+  <link rel="stylesheet" href="countvowels.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Vowel Counter</h2>
+    <textarea id="paragraph" rows="6" placeholder="Enter your paragraph here..."></textarea>
+    <button onclick="countVowels()">Count Vowels</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function countVowels() {
+      const text = document.getElementById('paragraph').value;
+      const vowels = 'aeiouAEIOU';
+      let count = 0;
+
+      for (let char of text) {
+        if (vowels.includes(char)) {
+          count++;
+        }
+      }
+
+      document.getElementById('result').textContent = `Number of vowels: ${count}`;
+    }
+  </script>
+</body>
+</html>

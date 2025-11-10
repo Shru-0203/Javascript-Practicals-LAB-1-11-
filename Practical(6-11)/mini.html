@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayScape - Premium Hotel Management System</title>
+  <link rel="stylesheet" href="mini.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/235/235861.png" alt="StayScape Logo">
+      <h1>StayScape</h1>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#hotels">Hotels</a>
+      <a href="#booking">Book</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+ 
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h2>Welcome to StayScape</h2>
+      <p>Your next destination for comfort, luxury, and technology.</p>
+      <a href="#hotels"><button class="btn explore">Explore Hotels</button></a>
+    </div>
+  </section>
+
+ 
+  <section id="hotels">
+    <h2 class="section-title">Explore Our Luxury Hotels</h2>
+
+    <div class="hotel-controls">
+      <input type="text" id="searchHotel" placeholder="🔍 Search by city or name...">
+      <select id="sortHotels">
+        <option value="">Sort by</option>
+        <option value="name">Name (A–Z)</option>
+        <option value="price">Price (Low → High)</option>
+      </select>
+    </div>
+
+    <div id="hotelGrid" class="hotel-grid"></div>
+  </section>
+
+ 
+  <section id="booking">
+    <h2 class="section-title">Book Your Stay</h2>
+    <form id="bookingForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="date" id="checkin" required>
+      <input type="date" id="checkout" required>
+      <select id="hotelSelect" required>
+        <option value="">Select Hotel</option>
+      </select>
+      <button class="btn" type="submit">Confirm Booking</button>
+    </form>
+    <p id="bookingMsg" class="booking-msg"></p>
+  </section>
+
+ 
+  <section id="about">
+    <h2 class="section-title">About StayScape</h2>
+    <p>StayScape is a next-gen hotel booking and management platform that integrates modern aesthetics, data-driven experiences, and world-class hospitality. Explore, book, and manage — all in one digital space.</p>
+  </section>
+
+
+  <section id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <form id="contactForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </section>
+
+ 
+  <footer>
+    <p>© 2025 StayScape | Designed by Sanjay Yeole</p>
+  </footer>
+
+  <script src="mini.js"></script>
+</body>
+</html>
+  

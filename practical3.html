@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Student Grade Card</title>
+  <style>
+    body {
+      font-family: 'Trebuchet MS', sans-serif;
+      background: #f2f6fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      width: 400px;
+      text-align: center;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      border-top: 6px solid #4a90e2;
+    }
+    .card h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    input {
+      padding: 10px;
+      margin: 10px 0;
+      width: 90%;
+      border: 2px solid #4a90e2;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      background: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #357abd;
+    }
+    .grade-card {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 10px;
+      background: #f9fbff;
+      border: 2px dashed #4a90e2;
+      display: none;
+    }
+    .grade-card h3 {
+      margin-bottom: 10px;
+      color: #4a90e2;
+    }
+    .grade {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+    .remarks {
+      font-size: 18px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Student Grade Report</h2>
+    <input type="number" id="marks" placeholder="Enter marks (0-100)">
+    <br>
+    <button onclick="generateCard()">Generate Report</button>
+
+    <div class="grade-card" id="report">
+      <h3>Grade Report</h3>
+      <p><b>Marks Entered:</b> <span id="showMarks"></span></p>
+      <p class="grade" id="showGrade"></p>
+      <p class="remarks" id="remarks"></p>
+    </div>
+  </div>
+
+  <script>
+    function generateCard() {
+      let marks = Number(document.getElementById("marks").value);
+      let grade, remarks;
+
+      if (marks >= 50 && marks <= 65) {
+        grade = "C";
+        remarks = "Keep working, you can improve!";
+      } else if (marks >= 66 && marks <= 80) {
+        grade = "B";
+        remarks = "Good job! Stay consistent.";
+      } else if (marks > 80 && marks <= 90) {
+        grade = "A";
+        remarks = "Excellent performance!";
+      } else if (marks > 90) {
+        grade = "A+";
+        remarks = "Outstanding! You're a star ";
+      } else {
+        grade = "Fail";
+        remarks = "Don't worry, try harder next time.";
+      }
+
+      document.getElementById("showMarks").innerText = marks;
+      document.getElementById("showGrade").innerText = "Grade: " + grade;
+      document.getElementById("remarks").innerText = remarks;
+
+      document.getElementById("report").style.display = "block";
+    }
+  </script>
+</body>
+</html>
+

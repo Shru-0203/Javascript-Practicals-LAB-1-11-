@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Smart Class Scheduler</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    background: #f5f7fa;
+    color: #222;
+    transition: 0.3s;
+  }
+
+  header {
+    background: #0078d7;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 1.8em;
+    letter-spacing: 1px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  }
+
+  .container {
+    width: 90%;
+    max-width: 900px;
+    background: #fff;
+    margin: 30px auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    padding: 25px;
+  }
+
+  .clock {
+    text-align: center;
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    font-weight: 500;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+  }
+
+  th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  th {
+    background: #0078d7;
+    color: white;
+    text-transform: uppercase;
+  }
+
+  tr.active {
+    background: #e3f2fd;
+    font-weight: bold;
+    transform: scale(1.02);
+    transition: 0.3s;
+  }
+
+  #countdown {
+    text-align: center;
+    font-size: 1.6em;
+    color: #0078d7;
+    margin-top: 20px;
+    font-weight: 600;
+  }
+
+  footer {
+    text-align: center;
+    padding: 12px;
+    background: #0078d7;
+    color: white;
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+
+<header>📚 Smart Class Scheduler</header>
+
+<div class="container">
+  <div class="clock" id="clock">Loading time...</div>
+  <h2 style="text-align:center;">Today's Class Schedule</h2>
+
+  <table id="classTable">
+    <tr>
+      <th>Period</th>
+      <th>Subject</th>
+      <th>Teacher</th>
+      <th>Start Time</th>
+      <th>Duration (sec)</th>
+      <th>Status</th>
+    </tr>
+  </table>
+
+  <div id="countdown"> Waiting for class to start...</div>
+</div>
+
+<footer>© 2025 Symbiosis Institute | Class Scheduler System</footer>
+
+<script>
+const classes = [
+  { period: 1, subject: "Mathematics", teacher: "Mr. Sharma", start: "10:00", duration: 2 },
+  { period: 2, subject: "Computer Science", teacher: "Ms. Patel", start: "10:03", duration: 2 },
+  { period: 3, subject: "Physics", teacher: "Dr. Rao", start: "10:06", duration: 2 },
+  { period: 4, subject: "English", teacher: "Mrs. Iyer", start: "10:09", duration: 2 },
+];
+
+let currentIndex = 0;
+let timer;
+
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clock").textContent = now.toLocaleTimeString("en-IN");
+}
+setInterval(updateClock, 1000);
+
+function displayTable() {
+  const table = document.getElementById("classTable");
+  let rows = "";
+  classes.forEach((c, i) => {
+    rows += `<tr id="class-${i}">
+      <td>${c.period}</td>
+      <td>${c.subject}</td>
+      <td>${c.teacher}</td>
+      <td>${c.start}</td>
+      <td>${c.duration}</td>
+      <td>${c.status || "Upcoming"}</td>
+    </tr>`;
+  });
+  table.innerHTML = `<tr>
+    <th>Period</th><th>Subject</th><th>Teacher</th>
+    <th>Start Time</th><th>Duration (sec)</th><th>Status</th>
+  </tr>` + rows;
+}
+displayTable();
+
+function startSchedule() {
+  if (currentIndex >= classes.length) {
+    document.getElementById("countdown").textContent = "🎉 All classes completed!";
+    return;
+  }
+
+  const currentClass = classes[currentIndex];
+  highlightClass(currentIndex);
+
+  let timeLeft = 5; 
+  const countdown = document.getElementById("countdown");
+  countdown.textContent = `Next class: ${currentClass.subject} starts in ${timeLeft}s`;
+
+  timer = setInterval(() => {
+    timeLeft--;
+    countdown.textContent = ` ${currentClass.subject} starts in ${timeLeft}s`;
+
+    if (timeLeft === 0) {
+      clearInterval(timer);
+      alert(`${currentClass.subject} by ${currentClass.teacher} has started!`);
+      document.getElementById(`class-${currentIndex}`).children[5].textContent = "Active";
+      document.getElementById(`class-${currentIndex}`).classList.add("active");
+
+      setTimeout(() => {
+        document.getElementById(`class-${currentIndex}`).children[5].textContent = "Completed";
+        document.getElementById(`class-${currentIndex}`).classList.remove("active");
+        currentIndex++;
+        startSchedule();
+      }, currentClass.duration * 1000);
+    }
+  }, 1000);
+}
+
+function highlightClass(index) {
+  document.querySelectorAll("tr").forEach(row => row.classList.remove("active"));
+  const activeRow = document.getElementById(`class-${index}`);
+  if (activeRow) activeRow.classList.add("active");
+}
+
+window.onload = () => {
+  setTimeout(startSchedule, 2000);
+};
+</script>
+
+</body>
+</html>
