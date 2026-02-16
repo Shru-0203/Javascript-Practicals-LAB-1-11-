@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Palindrome Checker using Functions</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 10px;
+      width: 90%;
+      margin-bottom: 15px;
+      border: 2px solid #4a90e2;
+      border-radius: 6px;
+      font-size: 16px;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      background: #4a90e2;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #357abd;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>🔢 Palindrome Checker</h2>
+    <input type="number" id="num" placeholder="Enter a number">
+    <br>
+    <button onclick="checkPalindrome()">Check</button>
+    <div class="result" id="output"></div>
+  </div>
+
+  <script>
+   
+    function reverseNumber(n) {
+      let reversed = 0;
+      let original = n;
+      while (n > 0) {
+        let digit = n % 10;
+        reversed = reversed * 10 + digit;
+        n = Math.floor(n / 10);
+      }
+      return reversed;
+    }
+
+  
+    const isPalindrome = function(num) {
+      let rev = reverseNumber(num);
+      return num === rev;
+    };
+
+    
+    const displayResult = (num, result) => {
+      let output = document.getElementById("output");
+      if (result) {
+        output.innerHTML = ` ${num} is a Palindrome!`;
+        output.style.color = "green";
+      } else {
+        output.innerHTML = ` ${num} is NOT a Palindrome!`;
+        output.style.color = "red";
+      }
+    };
+
+    function outerScope() {
+      let secret = "This is closure example!";
+      return function innerScope() {
+        console.log(secret); 
+      }
+    }
+    let closureDemo = outerScope(); 
+    closureDemo(); 
+
+    function checkPalindrome() {
+      let num = Number(document.getElementById("num").value);
+      let result = isPalindrome(num);
+      displayResult(num, result);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation Example</title>
+    <style>
+        .highlight {
+            color:red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2 id="title">DOM Manipulation Demo</h2>
+    <p class="para">This is the first paragraph.</p>
+    <p class="para">This is the Second paragraph.</p>
+    <div id="container">
+        <p>Container text here</p>
+    </div>
+    <button onclick="manipulateDOM()">Click to Manipulate DOM</button>
+    <script>
+        function manipulateDOM() {
+        // getElementById
+        const title = document.getElementById("title");
+        title.textContent = "Title Changed using getElementById";
+        // querySelector
+        const firstPara = document.querySelector(".para");
+        firstPara.classlist.add("highlight");
+        //createElement + appendChild
+        const newPara = document.createElement("p");
+        newPara.textContent = "I am a new paragraph added dynamically!";
+        document.getElementById("container").appendChild(newPara);
+        //insertbefore
+         const anotherPara = document.createElement("p");
+        anotherPara.textContent = "I am inserted before the container's first child";
+        const container = document.getElementById("container");
+        container.insertBefore(anotherPara, container.firstChild);
+        //removeChild
+        const toRemove = document.querySelectorAll(".para")[1];
+        toRemove.parentNode.removeChild(toRemove);
+        //innerHtml (replace content)
+        container.innerHTML += "<p><b>Added with innerHtml!</b></p>"
+        //style
+        title.style.backgroundColor = "yellow";
+        }
+    </script>
+</body>
+</html>

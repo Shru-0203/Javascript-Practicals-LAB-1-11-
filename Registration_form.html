@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+
+    <style>
+       
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #6dd5ed, #2193b0);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+       
+        h1 {
+            text-align: center;
+            color: #003366;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+      
+        table {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border: none;
+        }
+
+        td {
+            padding: 12px;
+            font-size: 15px;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"],
+        input[type="date"],
+        input[type="file"],
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #2193b0;
+            outline: none;
+            box-shadow: 0 0 8px rgba(33, 147, 176, 0.5);
+        }
+
+        
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 6px;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: #2193b0;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover,
+        input[type="reset"]:hover {
+            background: #176d82;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <h1>TECHNICAL EVENT</h1>
+        <table border="0" align="center" height="450" width="400">
+            <tr>
+                <td>FULL NAME:<br><input type="text" size="50" placeholder="ENTER YOUR NAME"></td>
+            </tr>
+            <tr>
+                <td>PASSWORD:<br><input type="password" size="50" placeholder="ENTER PASSWORD"></td>
+            </tr>
+            <tr>
+                <td>EMAIL ID:<br><input type="email" size="50" placeholder="ENTER YOUR EMAIL"></td>
+            </tr>
+            <tr>
+                <td>DOB:<br><input type="date" size="50"></td>
+            </tr>
+            <tr>
+                <td>SELECT THE GENDER:<br>
+                    <input type="radio" name="Gender" value="Male">Male<br>
+                    <input type="radio" name="Gender" value="Female">Female<br>
+                    <input type="radio" name="Gender" value="Other">Other
+                </td>
+            </tr>
+            <tr>
+                <td>YOUR ARE SKILLED IN:<br>
+                    <input type="checkbox" name="Skills" value="C/C++">C/C++<br>
+                    <input type="checkbox" name="Skills" value="python">Python<br>
+                    <input type="checkbox" name="Skills" value="java">Java<br>
+                    <input type="checkbox" name="Skills" value="javaScript">JavaScript<br>
+                    <input type="checkbox" name="Skills" value="SQL">SQL<br>
+                </td>
+            </tr>
+            <tr>
+                <td>SELECT YOUR INTEREST:<br>
+                    <select name="Interest">
+                        <option>Select</option>
+                        <option>Robowars</option>
+                        <option>Maze-O-Mania</option>
+                        <option>Technical Paper Presentation</option>
+                        <option>Poster Presentation</option>
+                        <option>Project Exhibition</option>
+                        <option>Code Breakers</option>
+                        <option>Web Design</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>PHOTO:<br><input type="file"></td>
+            </tr>
+            <tr>
+                <td><input type="reset"></td>
+            </tr>
+            <tr>
+                <td><input type="submit"></td>
+            </tr>
+        </table>
+    </form>  
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Details - SIT Nagpur</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .student-table {
+      margin: 20px auto;
+      width: 80%;
+      text-align: center;
+      border-collapse: collapse;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .student-table th {
+      background: #004080;
+      color: white;
+      padding: 12px;
+      font-size: 16px;
+    }
+    .student-table td {
+      padding: 12px;
+      border: 1px solid #ddd;
+    }
+    .student-table tr:nth-child(even) {
+      background: #f2f8ff;
+    }
+    .student-table a {
+      text-decoration: none;
+      color: #0066cc;
+      font-weight: bold;
+    }
+    .student-table a:hover {
+      color: #ff6600;
+    }
+    .center-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      background: #0066cc;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .center-btn:hover {
+      background: #004080;
+    }
+  </style>
+</head>
+<body>
+  
+  <header>
+    <h1>Student Details</h1>
+    <p class="tagline">Explore Records of SIT Students</p>
+  </header>
+
+  
+  <nav>
+    <a href="Clg_web.html"> Home</a>
+    <a href="Registration form.html"> Registration</a>
+    <a href="biodata1.html">Bio-Data</a>
+  </nav>
+
+  <section class="container">
+    <h2>List of Students</h2>
+    <table class="student-table">
+      <thead>
+        <tr>
+          <th>Serial No.</th>
+          <th>Student Name</th>
+          <th>Branch</th>
+          <th>Biodata</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Amit Sharma</td>
+          <td>Computer Science</td>
+          <td><a href="biodata1.html">View Biodata</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Sneha Verma</td>
+          <td>Electrical</td>
+          <td><a href="biodata2.html">View Biodata</a></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Ravi Kumar</td>
+          <td>Mechanical</td>
+          <td><a href="biodata3.html">View Biodata</a></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Priya Singh</td>
+          <td>Civil</td>
+          <td><a href="biodata4.html">View Biodata</a></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Anjali Mehta</td>
+          <td>IT</td>
+          <td><a href="biodata5.html">View Biodata</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <button class="center-btn" onclick="alert('You clicked the button!')">Click Me</button>
+  </section>
+
+  <footer>
+    <p>© 2025 SIT Nagpur | Student Records</p>
+  </footer>
+</body>
+</html>

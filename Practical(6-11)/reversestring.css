@@ -1,0 +1,86 @@
+/* Center everything on the page */
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(120deg, #a1c4fd, #c2e9fb);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+}
+
+/* Outer box */
+.box {
+  background-color: white;
+  padding: 40px 50px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  width: 400px;
+}
+
+/* Heading */
+h1 {
+  margin-bottom: 30px;
+  color: grey;
+}
+
+/* Input and button - stacked neatly */
+input {
+  padding: 10px;
+  width: 80%;
+  border: 2px solid blue;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: greenyellow;
+  box-shadow: 0 0 8px rgba(46, 204, 113, 0.4);
+}
+
+button {
+  padding: 10px 25px;
+  background-color: skyblue;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 16px;
+  margin-bottom: 25px; /* 🟢 adds space before the result box */
+}
+
+button:hover {
+  background-color: greenyellow;
+  transform: scale(1.05);
+}
+
+/* Label */
+p {
+  margin-top: 15px;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: blueviolet;
+  font-size: 17px;
+}
+
+/* Result box */
+#resultBox {
+  border: 1px solid #ccc;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 28px;
+  margin-top: 10px;
+  color:red;
+  font-size: 16px;
+  font-weight: bold;
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}

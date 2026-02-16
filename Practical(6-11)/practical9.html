@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Theme Switcher</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 0.4s ease;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+  }
+
+  :root {
+    --bg-color: #ffffff;
+    --text-color: #222222;
+    --nav-color: #f2f2f2;
+  }
+
+  body.dark {
+    --bg-color: #0d1117;
+    --text-color: #f5f5f5;
+    --nav-color: #161b22;
+  }
+
+  /* Navbar */
+  header {
+    background: var(--nav-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  header h1 {
+    font-size: 24px;
+    letter-spacing: 1px;
+  }
+
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+  }
+
+  nav ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+  }
+
+ 
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 30px;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 24px;
+    width: 24px;
+    left: 4px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+  }
+
+  input:checked + .slider {
+    background-color: #0078ff;
+    box-shadow: 0 0 20px #0078ff;
+  }
+
+  input:checked + .slider:before {
+    transform: translateX(30px);
+  }
+
+ 
+  section {
+    padding: 80px 50px;
+    text-align: center;
+  }
+
+  section h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+  }
+
+  section p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.8;
+    opacity: 0.8;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <h1>Fitness Pro 💪</h1>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Programs</a></li>
+        <li><a href="#">Trainers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <label class="switch">
+      <input type="checkbox" id="themeToggle">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section>
+    <h2>Welcome to Fitness Pro</h2>
+    <p>Switch between light and dark mode anytime you like. Your theme preference will be automatically saved, so you’ll always return to your favorite mode even after reloading or closing the page.</p>
+  </section>
+
+  <footer>
+    © 2025 Fitness Pro | Theme Preference saved using localStorage
+  </footer>
+
+<script>
+  const toggle = document.getElementById("themeToggle");
+  const body = document.body;
+
+  window.onload = () => {
+    let savedTheme = localStorage.getItem("theme");
+
+    if (!savedTheme) {
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      savedTheme = prefersDark ? "dark" : "light";
+      localStorage.setItem("theme", savedTheme);
+    }
+
+    if (savedTheme === "dark") {
+      body.classList.add("dark");
+      toggle.checked = true;
+    } else {
+      body.classList.remove("dark");
+      toggle.checked = false;
+    }
+  };
+
+  
+  toggle.addEventListener("change", () => {
+    if (toggle.checked) {
+      body.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      body.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    }
+  });
+</script>
+</body>
+</html>
